@@ -1,6 +1,11 @@
 {
+  "functions": {
+    "source": "promoweb/download-counter",
+    "codebase": "downloads",
+    "ignore": ["node_modules", ".git", "*.log", "test"]
+  },
   "hosting": {
-    "public": "web",
+    "public": "promoweb/public",
     "ignore": [
       "firebase.json",
       "**/.*",
@@ -29,6 +34,16 @@
     ],
     "headers": [
       {
+        "source": "/windows-test",
+        "headers": [
+          { "key": "Content-Type", "value": "application/octet-stream" },
+          { "key": "Content-Disposition", "value": "attachment; filename=\"Phone-as-a-Second-Monitor-Windows-x64-Setup.exe\"" },
+          { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
+          { "key": "X-Content-Type-Options", "value": "nosniff" },
+          { "key": "Cache-Control", "value": "no-store" }
+        ]
+      },
+      {
         "source": "/updates/**",
         "headers": [{ "key": "Cache-Control", "value": "no-cache, max-age=0, must-revalidate" }]
       },
@@ -53,8 +68,13 @@
     ],
     "redirects": [
       {
+        "source": "/get/:platform",
+        "destination": "https://europe-west1-phone-as-monitor-mcode.cloudfunctions.net/displayDownload/get/:platform",
+        "type": 302
+      },
+      {
         "source": "/downloads/Phone-as-a-Second-Monitor-Windows-x64-Setup.exe",
-        "destination": "https://storage.googleapis.com/phone-as-monitor-mcode-downloads/windows/x64/ea2729a39c47cb854b76d702746b2aeef8369100faa0397b610cf12483cd6098/Phone-as-a-Second-Monitor-Windows-x64-Setup.exe",
+        "destination": "https://storage.googleapis.com/phone-as-monitor-mcode-downloads/windows/x64/788d1bb5137f1fd2fcf9418ef796ca24fe821c52f6d2851d8025d2a6b51d1276/Phone-as-a-Second-Monitor-Windows-x64-Setup.exe",
         "type": 302
       }
     ],

@@ -4,6 +4,10 @@ const os=require('node:os'),fs=require('node:fs'),path=require('node:path');
 const QR=require('qrcode');
 const {Sharing}=require('./server'),{Native}=require('./bridge'),{License}=require('./license');
 const {Updates}=require('./updates');
+const {CursorFreeFrames}=require('./cursor-free');
+const {LatencyMarker}=require('./latency-marker');
+const marker=new LatencyMarker();
+let cleanFrames,cursorTimer;
 const title='Phone as a Second Monitor';
 let updates,ui,worker,tray,server,native,license,settings,prefs,viewer,qr='',notice='',address='',blocker;
 let lastPeer=null,expired=false,quitting=false,mediaID=0,chain=Promise.resolve(),opening=false,checkout,checkingTopology=false;
@@ -17,7 +21,7 @@ else {
 function show(){if(ui){ui.show();ui.focus();}}
 function save(){fs.writeFileSync(prefs+'.tmp',JSON.stringify(settings));fs.renameSync(prefs+'.tmp',prefs);}
 function networks(){return [...new Set(Object.values(os.networkInterfaces()).flat().filter(n=>n && n.family==='IPv4' && !n.internal && !n.address.startsWith('169.254.')).map(n=>n.address))];}
-function state(){const p=server?.peer;return {ready:!!address,ips:networks(),address,qr,code:server?.code,phase:p?.error?'failed':p?.delivered?'live':p?.approved?'preparing':p?'approval':'pairing',ip:p?.ip,requestID:p?.requestID,preferredTouch:p?.preferredTouch,
+function state(){const p=server?.peer;return {version:app.getVersion(),ready:!!address,ips:networks(),address,qr,code:server?.code,phase:p?.error?'failed':p?.delivered?'live':p?.approved?'preparing':p?'approval':'pairing',ip:p?.ip,requestID:p?.requestID,preferredTouch:p?.preferredTouch,
   displayLayout:!!p?.displayLayout,repairing:!!p?.repairing,touch:!!p?.grant,scrollSpeed:settings.scrollSpeed,update:updates?.state,updateBusy:!!p||!!checkout,left:license?.remaining(),notice:p?.error||notice,port:settings?.port};}
 function changed(){
   if(!ui||ui.isDestroyed())return;
@@ -38,8 +42,33 @@ function media(op,args={}){
   });
 }
 function enqueue(fn){chain=chain.catch(()=>{}).then(fn);return chain;}
+function stopCaptureExtras(){
+  clearInterval(cursorTimer);marker.end();cleanFrames?.stop();cleanFrames=null;
+}
+function cursorPacket(area){
+  const point=screen.dipToScreenPoint(screen.getCursorScreenPoint());
+  const x=point.x-area.x,y=point.y-area.y;
+  const inside=x>=0 && x<area.width && y>=0 && y<area.height;
+  const position=inside?[Math.round(x*65535/(area.width-1)),Math.round(y*65535/(area.height-1))]:[-1,-1];
+  return [Math.round(performance.now()*1000),...position].join(',');
+}
+function startCursor(area,p){
+  let previous='',last=0;
+  cursorTimer=setInterval(()=>{
+    if(server.peer!==p || !p.ready || !p.videoID)return;
+    const packet=cursorPacket(area),position=packet.slice(packet.indexOf(','));
+    const now=performance.now();
+    if(position===previous && now-last<250)return;
+    previous=position;last=now;worker.webContents.send('cursor-position',packet);
+  },8);
+}
+function showMarker(area,tag,step){
+  const display=matchingDisplay(area);
+  if(!display)throw Error('The virtual display changed.');
+  return marker.show(display.bounds,tag,step);
+}
 function stopMedia(){
-  return enqueue(async()=>{try{await media('stop');}finally{
+  return enqueue(async()=>{stopCaptureExtras();try{await media('stop');}finally{
     if(blocker!==undefined){powerSaveBlocker.stop(blocker);blocker=undefined;}
     await native.call('detach');
   }}).catch(e=>{notice=e.message;changed();});
@@ -56,8 +85,9 @@ function matchingDisplay(area){
 async function startMedia(size,p){
   return enqueue(async()=>{
     if(server.peer!==p)throw Error('Pairing ended.');
-    await media('stop');
+    stopCaptureExtras();await media('stop');
     const area=await native.call('attach',size);
+    area.fps=Math.min(size.fps,area.fps);
     let source;
     for(let i=0;i<14 && server.peer===p;i++){
       const display=matchingDisplay(area);
@@ -66,7 +96,13 @@ async function startMedia(size,p){
       await new Promise(r=>setTimeout(r,150));
     }
     if(!source || server.peer!==p)throw Error('Windows could not identify the separate monitor. Open Display settings and choose Extend.');
-    await media('start',{source:source.id,area});
+    if(p.cursor==='separate'){
+      cleanFrames=new CursorFreeFrames(path.join(process.resourcesPath,'MonitorHost.exe'),area);
+      try{await cleanFrames.prime();}catch{cleanFrames.stop();cleanFrames=null;p.cursor='native';}
+    }
+    if(server.peer!==p)throw Error('Pairing ended.');
+    await media('start',{source:source.id,area,cursor:p.cursor,quality:size.quality});
+    if(p.cursor==='separate')startCursor(area,p);
     if(blocker===undefined)blocker=powerSaveBlocker.start('prevent-display-sleep');
     return area;
   });
@@ -85,7 +121,7 @@ async function listen(rotate=false,ip=settings.ip){
     server?.close();address='';qr='';notice='';
     await native.call('health');
     const ips=networks();if(!ips.includes(ip))ip=ips[0];if(!ip)throw Error('Connect this PC to the same local network as your phone, then retry.');
-    server=new Sharing({installingUpdate:()=>updates?.state.phase==='launching',touchAllowed,rememberTouch,remaining:()=>license.remaining(),changed,startMedia,stopMedia,media,onFailure:message=>{notice=message;},sendInput:input=>native.call('input',input)});
+    server=new Sharing({installingUpdate:()=>updates?.state.phase==='launching',touchAllowed,rememberTouch,remaining:()=>license.remaining(),changed,startMedia,stopMedia,media,showMarker,endTest:()=>marker.end(),cursorPacket,onFailure:message=>{notice=message;},sendInput:input=>native.call('input',input)});
     await server.listen(ip,rotate?0:settings.port||0,viewer);
     settings.ip=ip;settings.port=server.server.address().port;save();address=server.address;
   }catch(e){notice=e.code==='EADDRINUSE'?'The saved port is busy. Choose another port below.':e.message;}finally{opening=false;changed();}
@@ -122,7 +158,18 @@ async function start(){
   await native.call('scrollSpeed',{pixelsPerNotch:settings.scrollSpeed});
   worker=localWindow('media.html','media-preload.js',{show:false,skipTaskbar:true});
   ui=localWindow('host.html','preload.js',{title,width:530,height:760,minWidth:440,minHeight:540,show:false,icon:path.join(viewer,'display-icon.png')});
+  ui.webContents.on('context-menu',(_,params)=>{
+    if(params.isEditable)Menu.buildFromTemplate([{role:'paste'},{role:'selectAll'}]).popup({window:ui});
+  });
   ipcMain.on('capture-reply',(e,r)=>{if(trusted(e,worker))calls.get(r.id)?.finish(r.result,r.error);});
+  ipcMain.handle('capture-clean-frame',async(e)=>{
+    const p=server?.peer,frames=cleanFrames;
+    if(!trusted(e,worker)||!p?.approved||!frames)throw Error('Capture ended.');
+    try{return await frames.next();}catch(error){
+      if(cleanFrames===frames && server.peer===p){p.error='Cursor-free capture stopped. Reconnect with Original Windows cursor.';stopMedia();changed();}
+      throw error;
+    }
+  });
   ipcMain.handle('capture-input',async(e,id,msg)=>{
     const p=server?.peer;if(!trusted(e,worker)||!p||p.videoID!==id||msg.token!==p.token)return {status:403};
     try{return await server.input(p,msg.kind,msg.grant,JSON.parse(msg.body),true);}catch{return {status:409,responseText:'Input could not be completed.'};}
@@ -132,6 +179,7 @@ async function start(){
     try{
       switch(op){
         case 'state':return state();
+        case 'pasteRecovery':return clipboard.readText().trim();
         case 'updateCheck':await updates.check(true);break;
         case 'updateLater':updates.later();break;
         case 'updateInstall':await updates.install();break;
@@ -184,8 +232,10 @@ async function start(){
   await Promise.all([worker.loadFile(path.join(__dirname,'media.html')),ui.loadFile(path.join(__dirname,'host.html'))]);
   ui.on('close',e=>{if(!quitting){e.preventDefault();ui.hide();}});
   tray=new Tray(path.join(viewer,'display-icon.png'));tray.setToolTip(title);
-  tray.setContextMenu(Menu.buildFromTemplate([{label:'Open Phone as a Second Monitor',click:show},{label:'Disconnect device',click:()=>server?.reset()},{type:'separator'},{label:'Check for Updates…',click:()=>updates.check(true)},{label:'Quit',click:()=>app.quit()}]));
-  tray.on('click',show);
+  const trayMenu=Menu.buildFromTemplate([{label:'Open Phone as a Second Monitor',click:show},{label:'Disconnect device',click:()=>server?.reset()},{type:'separator'},{label:'Check for Updates…',click:()=>updates.check(true)},{label:'Quit',click:()=>app.quit()}]);
+  tray.setContextMenu(trayMenu);
+  tray.on('click',()=>tray.popUpContextMenu(trayMenu));
+  tray.on('double-click',show);
   powerMonitor.on('lock-screen',()=>server?.reset());powerMonitor.on('suspend',()=>server?.reset());
   await listen();show();
   void updates.check();
@@ -203,4 +253,4 @@ async function start(){
     }catch{server?.reset();}finally{checkingTopology=false;}}
   },1000).unref();
 }
-app.on('before-quit',()=>{quitting=true;server?.close();native?.process.stdin.end();});
+app.on('before-quit',()=>{quitting=true;stopCaptureExtras();server?.close();native?.process.stdin.end();});

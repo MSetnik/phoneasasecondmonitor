@@ -1,0 +1,29 @@
+{
+  "identifier": "20C45CF2",
+  "products": [
+    {
+      "displayPrice": "14.99",
+      "familyShareable": false,
+      "internalID": "38B0171A",
+      "localizations": [
+        {
+          "description": "Unlock your second display and touch controls for Mac.",
+          "displayName": "Lifetime Display Unlock",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.mcode.phoneasmonitor.lifetime",
+      "referenceName": "Lifetime Display Unlock",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_locale": "en_US",
+    "_storefront": "DEU"
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

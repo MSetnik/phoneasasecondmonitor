@@ -1,0 +1,17 @@
+{
+  "functions": {
+    "source": "Billing",
+    "codebase": "display",
+    "ignore": [
+      "node_modules",
+      ".git",
+      "*.log",
+      "test",
+      ".env.local"
+    ]
+  },
+  "firestore": {
+    "rules": "Billing/firestore.rules",
+    "location": "eur3"
+  }
+}

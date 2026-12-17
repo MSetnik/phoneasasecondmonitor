@@ -1,0 +1,33 @@
+{
+  "name": "Phone as a Second Monitor",
+  "descriptor": "Extend your desktop over Wi-Fi",
+  "marketing": {
+    "headline": "Your phone. A second monitor.",
+    "type": [
+      "DM Sans"
+    ],
+    "colors": {
+      "background": "#060608",
+      "surface": "#101014",
+      "text": "#f5f5f7",
+      "secondary": "#b8b8c3",
+      "accent": "#c7b2ff"
+    }
+  },
+  "icon": {
+    "subject": "Monitor with a phone at the right edge",
+    "accent": "#FFD15C",
+    "clearspace": "Half the symbol height"
+  },
+  "photograph": {
+    "title": "Mountain photo editor on a Mac and a reference contact sheet on an unfolded phone",
+    "source": "promoweb/public/assets/alpine-workspace.webp",
+    "method": "Original campaign photograph generated with ImageGen"
+  },
+  "screenshots": [
+    "Extended desktop on Mac and phone",
+    "Mac pairing controls",
+    "Phone viewer quick controls"
+  ],
+  "notes": "The promoweb/DESIGN.md records the website reference, interface capture sources and interaction behavior."
+}

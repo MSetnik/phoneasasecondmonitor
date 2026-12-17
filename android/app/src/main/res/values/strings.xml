@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name" translatable="false">Phone as a Second Monitor</string>
+    <string name="title">Connect your phone</string>
+    <string name="intro">Join the same Wi-Fi as your computer. Scan the code in the desktop app to open your second display.</string>
+    <string name="scan">Scan pairing code</string>
+    <string name="manual">Enter address manually</string>
+    <string name="setup">Set up your computer</string>
+    <string name="mac" translatable="false">Mac</string>
+    <string name="windows" translatable="false">Windows</string>
+    <string name="install_mac">On your Mac, download the Mac app from phoneasasecondmonitor.app, unzip it and move it to Applications.</string>
+    <string name="install_windows">On your PC, download the Windows installer from phoneasasecondmonitor.app and run it. Allow setup to install the virtual display driver.</string>
+    <string name="share">Share download link</string>
+    <string name="show_code_mac">Open the app from the Mac menu bar. Allow screen recording when prompted, then choose Start pairing.</string>
+    <string name="show_code_windows">Open Phone as a Second Monitor from Start. The pairing screen shows a QR code and an address.</string>
+    <string name="approve">Scan the code with this phone. Tap “Connect device” in your browser, then approve the request on your computer.</string>
+    <string name="help">Connection help</string>
+    <string name="step_one">1</string><string name="step_two">2</string><string name="step_three">3</string>
+    <string name="manual_title">Computer address</string>
+    <string name="manual_hint">192.168.1.20:54321</string>
+    <string name="manual_instructions">Enter the address shown beside the QR code, including the port. Your browser will ask for the 8-digit pairing code.</string>
+    <string name="open_display">Open in browser</string>
+    <string name="invalid_address">Use the address and port shown in the desktop app.</string>
+    <string name="invalid_code">This QR code does not match a desktop pairing code. Scan the code displayed by Phone as a Second Monitor.</string>
+    <string name="scanner_unavailable">The system scanner is unavailable. Enter the address from your computer, or scan its code with your phone camera.</string>
+    <string name="browser_unavailable">Install or enable a web browser to open this link.</string>
+    <string name="share_unavailable">There is no app available to share this link.</string>
+    <string name="privacy">Privacy policy</string>
+</resources>

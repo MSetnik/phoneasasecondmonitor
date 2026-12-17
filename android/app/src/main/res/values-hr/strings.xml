@@ -1,0 +1,25 @@
+<resources>
+    <string name="title">Poveži telefon</string>
+    <string name="intro">Spoji telefon i računalo na istu Wi-Fi mrežu. Skeniraj kod iz aplikacije na računalu i otvori drugi zaslon.</string>
+    <string name="scan">Skeniraj kod za povezivanje</string>
+    <string name="manual">Ručno unesi adresu</string>
+    <string name="setup">Postavi aplikaciju na računalu</string>
+    <string name="install_mac">Na Macu preuzmi aplikaciju sa stranice phoneasasecondmonitor.app. Raspakiraj je i premjesti u mapu Aplikacije.</string>
+    <string name="install_windows">Na računalu preuzmi Windows izdanje sa stranice phoneasasecondmonitor.app i pokreni instalaciju. Dopusti instalaciju upravljačkog programa za virtualni zaslon.</string>
+    <string name="share">Podijeli poveznicu za preuzimanje</string>
+    <string name="show_code_mac">Otvori aplikaciju u traci izbornika na Macu. Dopusti snimanje zaslona kad se to zatraži pa odaberi „Start pairing”.</string>
+    <string name="show_code_windows">U izborniku Start otvori Phone as a Second Monitor. Na zaslonu za povezivanje vidjet ćeš QR kod i adresu.</string>
+    <string name="approve">Skeniraj kod telefonom. U pregledniku dodirni „Connect device” pa odobri povezivanje na računalu.</string>
+    <string name="help">Pomoć pri povezivanju</string>
+    <string name="step_one">1</string><string name="step_two">2</string><string name="step_three">3</string>
+    <string name="manual_title">Adresa računala</string>
+    <string name="manual_hint">192.168.1.20:54321</string>
+    <string name="manual_instructions">Unesi adresu prikazanu uz QR kod, uključujući broj porta. Preglednik će zatražiti osmeroznamenkasti kod za povezivanje.</string>
+    <string name="open_display">Otvori u pregledniku</string>
+    <string name="invalid_address">Unesi adresu i port prikazane u aplikaciji na računalu.</string>
+    <string name="invalid_code">Ovaj QR kod ne odgovara kodu za povezivanje. Skeniraj kod koji prikazuje Phone as a Second Monitor na računalu.</string>
+    <string name="scanner_unavailable">Skener nije dostupan. Unesi adresu s računala ili skeniraj kod kamerom telefona.</string>
+    <string name="browser_unavailable">Instaliraj ili omogući preglednik za otvaranje poveznice.</string>
+    <string name="share_unavailable">Na telefonu nema aplikacije za dijeljenje poveznice.</string>
+    <string name="privacy">Pravila privatnosti</string>
+</resources>

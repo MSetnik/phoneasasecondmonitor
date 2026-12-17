@@ -1,0 +1,75 @@
+{
+  "version": "1.0",
+  "build": "5",
+  "appStoreId": "6838760851",
+  "package": "Phone as a Second Monitor.pkg",
+  "packageBytes": 13856954,
+  "sha256": "90a8405c3ed68b4bb3c9b9f06e8836dc8471c89e82e392109b7d4645e5cd8cf4",
+  "architectures": [
+    "arm64",
+    "x86_64"
+  ],
+  "signingTeam": "BP8B4YSRG3",
+  "appSandbox": true,
+  "cloudManagedDistribution": true,
+  "strictNestedCodeSignVerification": "passed",
+  "testCatalogInPackage": false,
+  "xcodeStoreKitTest": "passed",
+  "uploadedBuild": true,
+  "submittedForReview": false,
+  "directDownload": {
+    "filename": "Phone-as-a-Second-Monitor-1.0.zip",
+    "bytes": 13887539,
+    "sha256": "2b33e60ff29d67fb6b59b25ac4604b201e9369317ab439aeaddbe038ceb88353",
+    "gatekeeper": "Notarized Developer ID",
+    "staplerValidated": true,
+    "remoteDownloadMatches": true
+  },
+  "stripeCheckoutTest": {
+    "account": "acct_1UfbXiL5k4uog4rZ",
+    "business": "PhoneAsASecondMonitor",
+    "product": "prod_VgzqJtZXayWpub",
+    "price": "price_1UfbqjL5k4uog4rZ2w0k1gBo",
+    "paymentLink": "plink_1UfbtuL5k4uog4rZyc268c1x",
+    "localFulfillmentReplay": "passed using a locally signed event from the verified sandbox session",
+    "mode": "test",
+    "status": "complete",
+    "paymentStatus": "paid",
+    "amountTotal": 1499,
+    "currency": "eur",
+    "matchedAppLicenseReference": true
+  },
+  "previousStripeCheckoutTest": {
+    "business": "MCODE",
+    "account": "acct_1QfIJILvaSibRDzm",
+    "mode": "test",
+    "status": "complete",
+    "paymentStatus": "paid",
+    "amountTotal": 1499,
+    "currency": "eur",
+    "matchedAppLicenseReference": true,
+    "productPriceAndLinkArchived": true
+  },
+  "firebaseFulfillmentEmulator": "passed",
+  "freeDemo": {
+    "minutes": 20,
+    "starts": "first launch of each release edition",
+    "nativeDeadlineAndKeychainTests": "passed",
+    "pairedViewerCountdownAndExpiryTest": "passed",
+    "storeDraftCopyVerified": true
+  },
+  "xcodeStoreKitTestLastRunBuild": "5",
+  "viewer": {
+    "androidBrowser": "Brave 1.100.59, Android emulator at Fold display dimensions",
+    "nativeTapHidAddressBar": true,
+    "viewportCSSHeightBefore": 605,
+    "viewportCSSHeightAfter": 725,
+    "restoredSessionFullscreen": "verified after one tap",
+    "pairingLayoutWidths": [
+      320,
+      390,
+      604,
+      844
+    ]
+  }
+}

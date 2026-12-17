@@ -95,6 +95,8 @@ async function main(){
     await phone.locator('[data-action=start]').waitFor();
     assert.equal(await phone.locator('[data-action=dock]').isVisible(),false);
     assert.equal(await phone.locator('#demoClock').isVisible(),true);
+    assert.equal(await phone.locator('#interfaceSize').inputValue(),'960');
+    console.log('Captured the Windows test marker on the separate display:',await require('./latency-probe.cjs')(phone));
     await control.locator('#live [data-op=disconnect]').click();
     await control.locator('#pair').waitFor();
     async function requestPair(page){

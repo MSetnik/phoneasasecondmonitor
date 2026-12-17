@@ -23,14 +23,14 @@ extract(electron,product)
 res=product/'resources'
 (res/'default_app.asar').unlink(missing_ok=True)
 shutil.copytree(root/'windows/app',res/'app',ignore=shutil.ignore_patterns('package-lock.json','.bin'))
-shutil.copytree(root/'viewer',res/'viewer')
+shutil.copytree(root/'windows/viewer',res/'viewer')
 shutil.copy(out/'MonitorHost.exe',res)
 extract(driver,out/'upstream')
 shutil.copytree(out/'upstream/VirtualDisplayDriver',product/'driver')
 shutil.copy(root/'windows/installer/VDD-LICENSE.txt',product/'driver')
 from driver_settings import prepare_settings
 prepare_settings(product/'driver')
-png=(root/'viewer/display-icon.png').read_bytes()
+png=(root/'windows/viewer/display-icon.png').read_bytes()
 w,h=struct.unpack('>II',png[16:24])
 ico=struct.pack('<HHHBBBBHHII',0,1,1,w%256,h%256,0,0,1,32,len(png),22)+png
 (out/'monitor.ico').write_bytes(ico);(product/'monitor.ico').write_bytes(ico)

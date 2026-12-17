@@ -3,9 +3,30 @@ const assert=require('node:assert/strict');
 const path=require('node:path');
 const {Sharing,layout}=require('../app/server');
 test('folded and unfolded viewports, malformed headers and refresh targets',()=>{
- assert.deepEqual(layout('884x832@2',120),{width:1768,height:1664,fps:120});
+ assert.deepEqual(layout('884x832@2',120),{width:1148,height:1080,fps:120});
  assert.deepEqual(layout('0x0@0',1),{width:1280,height:720,fps:60});
- assert.equal(layout('1500x800@3',90).width,2560);
+ assert.equal(layout('1500x800@3',90).width,1920);
+ assert.deepEqual(layout('960x540@2',60,960),{width:1920,height:1080,fps:60,desktopPoints:960});
+ assert.deepEqual(layout('904x756@2',60,800),{width:1292,height:1080,fps:60,desktopPoints:800});
+ assert.deepEqual(layout('384x960@1',120,800),{width:384,height:960,fps:120,desktopPoints:960});
+ for(const points of [800,960,1280]){
+   for(const [quality,w,h] of [['sharp',1080,1298],['sharp1440',1440,1730],['fast',900,1082]]){
+     const fold=layout('690x829@2.625',120,points,quality);
+     assert.deepEqual(fold,{width:w,height:h,fps:120,quality,desktopPoints:points});
+     const rotated=layout('829x690@2.625',60,points,quality);
+     assert.deepEqual([rotated.width,rotated.height],[h,w]);
+   }
+ }
+ for(const [view,w,h] of [['1920x1080@2',1920,1080],['540x960@3',1080,1920],['3200x1440@1',1920,864],['720x480@1',720,480]]){
+   const size=layout(view,90,960,'sharp');
+   assert.deepEqual([size.width,size.height],[w,h]);
+ }
+ for(const [view,w,h] of [['1920x1080@2',2560,1440],['540x960@3',1440,2560],['3200x1440@1',2560,1152],['720x480@1',720,480]]){
+   const size=layout(view,60,960,'sharp1440');
+   assert.deepEqual([size.width,size.height],[w,h]);
+ }
+ const fold=layout('904x756@3',120,960);
+ assert.ok(Math.ceil(fold.width/16)*Math.ceil(fold.height/16)*120<=983040);
 });
 test('a LAN viewer must pair, obtain desktop approval and receive its own input grant',async t=>{
  let left=1200,input=0,stopped=0;
@@ -13,7 +34,7 @@ test('a LAN viewer must pair, obtain desktop approval and receive its own input 
  const share=new Sharing({touchAllowed:id=>enabledViewers.has(id),
    rememberTouch(id,on){if(on)enabledViewers.add(id);else enabledViewers.delete(id);},remaining:()=>left,changed(){},startMedia:async size=>size,stopMedia(){stopped++;},
    sendInput:async()=>{input++;return {status:204};},media:async op=>op==='jpeg'?Uint8Array.from([255,216,255,217]):null});
- await share.listen('127.0.0.1',0,path.resolve(__dirname,'../../viewer'));t.after(()=>share.close());
+ await share.listen('127.0.0.1',0,path.resolve(__dirname,'../viewer'));t.after(()=>share.close());
  const url='http://'+share.address;
  const call=(path,method='GET',headers={},body)=>fetch(url+path,{method,headers,body});
  assert.equal((await call('/')).status,200);

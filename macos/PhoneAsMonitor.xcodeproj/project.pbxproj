@@ -1,0 +1,614 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1672A2FD56892FFD151CD8F1 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2F4C0F4BE1B06976BE697CA6 /* Cocoa.framework */; };
+		1FFF580C630EE98D04D47621 /* KeyboardInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3073C4BDE7CDD88F41912FE9 /* KeyboardInput.swift */; };
+		46092F6D9AB247FA110709DF /* Lifetime.storekit in Resources */ = {isa = PBXBuildFile; fileRef = D4BCEA351F78A9F7BDE32C79 /* Lifetime.storekit */; };
+		5CCF93E6872BAC4CEC94ABBB /* MenuBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E677FA7AC31489A8D096C1F /* MenuBarController.swift */; };
+		5D64B51E7E09D93D4E59EDEE /* LifetimeStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8CC613CB389F94329FD0D83 /* LifetimeStoreTests.swift */; };
+		604A53D07119B1D6AE9860A4 /* TouchInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = E595CE11569C9AAD11AD6454 /* TouchInput.swift */; };
+		6E7145376895F2821656EE3A /* LocalServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49CFAA60BEAFC799FE5A432B /* LocalServer.swift */; };
+		6FA22C2EE18E851E9C814A12 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2F4C0F4BE1B06976BE697CA6 /* Cocoa.framework */; };
+		75559B7043E3693347DADD8E /* WebRTC.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6D2CEA9D2625F06EFE6C3C82 /* WebRTC.framework */; };
+		770C8FFE66279878D682F0F5 /* SetupGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE29C4F605E6B869B7FBE81B /* SetupGuide.swift */; };
+		82C86B2FD7E38ACC86B8381D /* GalaxyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A438CCD3978E130CE28715E2 /* GalaxyApp.swift */; };
+		85849E316D58A78686762F1E /* GalaxyDisplayMain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0227F45A208414B56DCF6918 /* GalaxyDisplayMain.swift */; };
+		885AEDA2572AA7A7DA918640 /* VideoPeer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FEFC905483160D50538CACA /* VideoPeer.swift */; };
+		A9A3FBC805D4AC051E509592 /* LifetimeUnlock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE6485326AF9EF6E31E8C1E /* LifetimeUnlock.swift */; };
+		D1A3FBC805D4AC051E509592 /* DirectUnlock.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1E6485326AF9EF6E31E8C1E /* DirectUnlock.swift */; };
+		190AC812FC814C8F87B23173 /* FreeDemo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BAA0E66515F479397E633FF /* FreeDemo.swift */; };
+		AA6130CE127A3892204DE4C1 /* VirtualMonitor.m in Sources */ = {isa = PBXBuildFile; fileRef = D6037D0271811F8BE8682186 /* VirtualMonitor.m */; };
+		AE95C5CFAD1B1AB3FA670E18 /* DesktopControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = F49A5830DE556EA83D7A3683 /* DesktopControls.swift */; };
+		AEBF0094AB9299F1F1273480 /* Capture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81D77C8E70D56ADE6821EAD1 /* Capture.swift */; };
+		D2B82A710955F39F6521E282 /* WebRTC.framework in Embed WebRTC */ = {isa = PBXBuildFile; fileRef = 6D2CEA9D2625F06EFE6C3C82 /* WebRTC.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		D8163AEC0AA0E303598FC1B8 /* Session.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FC7588FF0F61F6B7834D885 /* Session.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5F0ECD96912A243DCDD1AF46 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 59A33C52FF0B707E6CFC6D66 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D43CD905D9F7DA7728996DDE;
+			remoteInfo = PhoneAsMonitor;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		73F67D8E8B1BEE5B651E14D6 /* Embed WebRTC */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				D2B82A710955F39F6521E282 /* WebRTC.framework in Embed WebRTC */,
+			);
+			name = "Embed WebRTC";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0227F45A208414B56DCF6918 /* GalaxyDisplayMain.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GalaxyDisplayMain.swift; sourceTree = "<group>"; };
+		27B086F3E826C82EE9E3E888 /* PurchaseTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PurchaseTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		2F4C0F4BE1B06976BE697CA6 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
+		3073C4BDE7CDD88F41912FE9 /* KeyboardInput.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KeyboardInput.swift; sourceTree = "<group>"; };
+		30F7C3D748C7F0BE9CEB0A71 /* Phone as a Second Monitor.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Phone as a Second Monitor.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		3F041E74DF36D5730760CEA7 /* prepare-resources.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "prepare-resources.sh"; sourceTree = "<group>"; };
+		3FC7588FF0F61F6B7834D885 /* Session.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Session.swift; sourceTree = "<group>"; };
+		49CFAA60BEAFC799FE5A432B /* LocalServer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LocalServer.swift; sourceTree = "<group>"; };
+		60E1AB4D858A8BDEF4A6C0F4 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "../macosappstore/Info.plist"; sourceTree = SOURCE_ROOT; };
+		6D2CEA9D2625F06EFE6C3C82 /* WebRTC.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebRTC.framework; path = "build/deps/WebRTC.xcframework/macos-x86_64_arm64/WebRTC.framework"; sourceTree = SOURCE_ROOT; };
+		6E677FA7AC31489A8D096C1F /* MenuBarController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MenuBarController.swift; sourceTree = "<group>"; };
+		6FEFC905483160D50538CACA /* VideoPeer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VideoPeer.swift; sourceTree = "<group>"; };
+		793D65DE1FBDB1A106F7275C /* VirtualMonitor.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = VirtualMonitor.h; sourceTree = "<group>"; };
+		7DE6485326AF9EF6E31E8C1E /* LifetimeUnlock.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LifetimeUnlock.swift; sourceTree = "<group>"; };
+		D1E6485326AF9EF6E31E8C1E /* DirectUnlock.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DirectUnlock.swift; sourceTree = "<group>"; };
+		3BAA0E66515F479397E633FF /* FreeDemo.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FreeDemo.swift; sourceTree = "<group>"; };
+		81D77C8E70D56ADE6821EAD1 /* Capture.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Capture.swift; sourceTree = "<group>"; };
+		A438CCD3978E130CE28715E2 /* GalaxyApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GalaxyApp.swift; sourceTree = "<group>"; };
+		BE29C4F605E6B869B7FBE81B /* SetupGuide.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SetupGuide.swift; sourceTree = "<group>"; };
+		C8CC613CB389F94329FD0D83 /* LifetimeStoreTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LifetimeStoreTests.swift; sourceTree = "<group>"; };
+		D4BCEA351F78A9F7BDE32C79 /* Lifetime.storekit */ = {isa = PBXFileReference; includeInIndex = 1; path = "../macosappstore/Lifetime.storekit"; sourceTree = SOURCE_ROOT; };
+		D6037D0271811F8BE8682186 /* VirtualMonitor.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = VirtualMonitor.m; sourceTree = "<group>"; };
+		E595CE11569C9AAD11AD6454 /* TouchInput.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TouchInput.swift; sourceTree = "<group>"; };
+		F421A9B1B8385B9262164892 /* Store.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = "../macosappstore/Store.entitlements"; sourceTree = SOURCE_ROOT; };
+		F49A5830DE556EA83D7A3683 /* DesktopControls.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DesktopControls.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		10916BF7290C901D49CCE0E9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6FA22C2EE18E851E9C814A12 /* Cocoa.framework in Frameworks */,
+				75559B7043E3693347DADD8E /* WebRTC.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8BF2AF0A97650960E7720561 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1672A2FD56892FFD151CD8F1 /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0F8415AB1CCC763350C336C5 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				81D77C8E70D56ADE6821EAD1 /* Capture.swift */,
+				F49A5830DE556EA83D7A3683 /* DesktopControls.swift */,
+				A438CCD3978E130CE28715E2 /* GalaxyApp.swift */,
+				0227F45A208414B56DCF6918 /* GalaxyDisplayMain.swift */,
+				3073C4BDE7CDD88F41912FE9 /* KeyboardInput.swift */,
+				7DE6485326AF9EF6E31E8C1E /* LifetimeUnlock.swift */,
+				D1E6485326AF9EF6E31E8C1E /* DirectUnlock.swift */,
+				3BAA0E66515F479397E633FF /* FreeDemo.swift */,
+				49CFAA60BEAFC799FE5A432B /* LocalServer.swift */,
+				6E677FA7AC31489A8D096C1F /* MenuBarController.swift */,
+				3FC7588FF0F61F6B7834D885 /* Session.swift */,
+				BE29C4F605E6B869B7FBE81B /* SetupGuide.swift */,
+				E595CE11569C9AAD11AD6454 /* TouchInput.swift */,
+				6FEFC905483160D50538CACA /* VideoPeer.swift */,
+				793D65DE1FBDB1A106F7275C /* VirtualMonitor.h */,
+				D6037D0271811F8BE8682186 /* VirtualMonitor.m */,
+			);
+			name = Sources;
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		194C97F9F6A9F8BF1FFAC289 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				C8CC613CB389F94329FD0D83 /* LifetimeStoreTests.swift */,
+			);
+			name = Tests;
+			path = "../macosappstore/Tests";
+			sourceTree = "<group>";
+		};
+		1E729677C9B73A51355D0A5D /* Release */ = {
+			isa = PBXGroup;
+			children = (
+				60E1AB4D858A8BDEF4A6C0F4 /* Info.plist */,
+				D4BCEA351F78A9F7BDE32C79 /* Lifetime.storekit */,
+				F421A9B1B8385B9262164892 /* Store.entitlements */,
+				3F041E74DF36D5730760CEA7 /* prepare-resources.sh */,
+			);
+			name = Release;
+			path = Release;
+			sourceTree = "<group>";
+		};
+		1FDD1847847F7FF340752085 /* OS X */ = {
+			isa = PBXGroup;
+			children = (
+				2F4C0F4BE1B06976BE697CA6 /* Cocoa.framework */,
+			);
+			name = "OS X";
+			sourceTree = "<group>";
+		};
+		29D3A65FB6C5C22888EF0104 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				30F7C3D748C7F0BE9CEB0A71 /* Phone as a Second Monitor.app */,
+				27B086F3E826C82EE9E3E888 /* PurchaseTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A0E1AD86A7C5C8B07BADCED3 = {
+			isa = PBXGroup;
+			children = (
+				29D3A65FB6C5C22888EF0104 /* Products */,
+				F7B727275B45176395F6373D /* Frameworks */,
+				0F8415AB1CCC763350C336C5 /* Sources */,
+				1E729677C9B73A51355D0A5D /* Release */,
+				194C97F9F6A9F8BF1FFAC289 /* Tests */,
+			);
+			sourceTree = "<group>";
+		};
+		F7B727275B45176395F6373D /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				1FDD1847847F7FF340752085 /* OS X */,
+				6D2CEA9D2625F06EFE6C3C82 /* WebRTC.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D43CD905D9F7DA7728996DDE /* PhoneAsMonitor */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B747210BF8010B12D5F60FC8 /* Build configuration list for PBXNativeTarget "PhoneAsMonitor" */;
+			buildPhases = (
+				574BE304301B89F1FF7487F0 /* Sources */,
+				10916BF7290C901D49CCE0E9 /* Frameworks */,
+				2E6C658480D256BEC7B5A1AE /* Resources */,
+				73F67D8E8B1BEE5B651E14D6 /* Embed WebRTC */,
+				FF76498342AC2142D520B8A5 /* Prepare viewer and brand resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PhoneAsMonitor;
+			productName = PhoneAsMonitor;
+			productReference = 30F7C3D748C7F0BE9CEB0A71 /* Phone as a Second Monitor.app */;
+			productType = "com.apple.product-type.application";
+		};
+		FC87C89A473BD4799FEFFAEC /* PurchaseTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8C182B2C6C9F0099B54563A3 /* Build configuration list for PBXNativeTarget "PurchaseTests" */;
+			buildPhases = (
+				E6915E69A41C87256A68A37F /* Sources */,
+				8BF2AF0A97650960E7720561 /* Frameworks */,
+				62BCCCCB609594888D77AFAF /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0944D1CEBED17531B315530F /* PBXTargetDependency */,
+			);
+			name = PurchaseTests;
+			productName = PurchaseTests;
+			productReference = 27B086F3E826C82EE9E3E888 /* PurchaseTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		59A33C52FF0B707E6CFC6D66 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = EF493A45ECEC1A72678C3BB4 /* Build configuration list for PBXProject "PhoneAsMonitor" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A0E1AD86A7C5C8B07BADCED3;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 29D3A65FB6C5C22888EF0104 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D43CD905D9F7DA7728996DDE /* PhoneAsMonitor */,
+				FC87C89A473BD4799FEFFAEC /* PurchaseTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		2E6C658480D256BEC7B5A1AE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		62BCCCCB609594888D77AFAF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				46092F6D9AB247FA110709DF /* Lifetime.storekit in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		FF76498342AC2142D520B8A5 /* Prepare viewer and brand resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/Release/prepare-resources.sh",
+				"$(SRCROOT)/Release/PrivacyInfo.xcprivacy",
+				"$(SRCROOT)/../promoweb/brand/assets/app-icon-1024.png",
+				"$(SRCROOT)/build/deps/WebRTC.xcframework/LICENSE",
+				"$(SRCROOT)/Resources/awake.mp4",
+				"$(SRCROOT)/Resources/controls.js",
+				"$(SRCROOT)/Resources/display-icon.png",
+				"$(SRCROOT)/Resources/display.webmanifest",
+				"$(SRCROOT)/Resources/menu.js",
+				"$(SRCROOT)/Resources/video.js",
+				"$(SRCROOT)/Resources/viewer.html",
+			);
+			name = "Prepare viewer and brand resources";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/PrivacyInfo.xcprivacy",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/viewer.html",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/video.js",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/controls.js",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/menu.js",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/awake.mp4",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/display.webmanifest",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/display-icon.png",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/WebRTC-LICENSE",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/AppIcon.icns",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/zsh;
+			shellScript = "set -eu\n\"$SRCROOT/Release/prepare-resources.sh\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH\"\ncp \"$SRCROOT/build/deps/WebRTC.xcframework/LICENSE\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/WebRTC-LICENSE\"";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		574BE304301B89F1FF7487F0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AEBF0094AB9299F1F1273480 /* Capture.swift in Sources */,
+				AE95C5CFAD1B1AB3FA670E18 /* DesktopControls.swift in Sources */,
+				82C86B2FD7E38ACC86B8381D /* GalaxyApp.swift in Sources */,
+				85849E316D58A78686762F1E /* GalaxyDisplayMain.swift in Sources */,
+				1FFF580C630EE98D04D47621 /* KeyboardInput.swift in Sources */,
+				A9A3FBC805D4AC051E509592 /* LifetimeUnlock.swift in Sources */,
+				D1A3FBC805D4AC051E509592 /* DirectUnlock.swift in Sources */,
+				190AC812FC814C8F87B23173 /* FreeDemo.swift in Sources */,
+				6E7145376895F2821656EE3A /* LocalServer.swift in Sources */,
+				5CCF93E6872BAC4CEC94ABBB /* MenuBarController.swift in Sources */,
+				D8163AEC0AA0E303598FC1B8 /* Session.swift in Sources */,
+				770C8FFE66279878D682F0F5 /* SetupGuide.swift in Sources */,
+				604A53D07119B1D6AE9860A4 /* TouchInput.swift in Sources */,
+				885AEDA2572AA7A7DA918640 /* VideoPeer.swift in Sources */,
+				AA6130CE127A3892204DE4C1 /* VirtualMonitor.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E6915E69A41C87256A68A37F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5D64B51E7E09D93D4E59EDEE /* LifetimeStoreTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		0944D1CEBED17531B315530F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = PhoneAsMonitor;
+			target = D43CD905D9F7DA7728996DDE /* PhoneAsMonitor */;
+			targetProxy = 5F0ECD96912A243DCDD1AF46 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		5CCDFE01B18867C34948C1C1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A0EA46C24A801ED2D4394C7F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "../macosappstore/Store.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 11;
+				DEVELOPMENT_TEAM = BP8B4YSRG3;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				EXECUTABLE_NAME = PhoneAsMonitor;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/build/deps/WebRTC.xcframework/macos-x86_64_arm64",
+				);
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "../macosappstore/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mcode.phoneasmonitor;
+				PRODUCT_MODULE_NAME = PhoneAsMonitor;
+				PRODUCT_NAME = "Phone as a Second Monitor";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) STORE_BUILD";
+				SWIFT_OBJC_BRIDGING_HEADER = Sources/VirtualMonitor.h;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		DAD02EC88CE2ABED44121F0F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		E3F1D09451A502E86625308D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEVELOPMENT_TEAM = BP8B4YSRG3;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/build/deps/WebRTC.xcframework/macos-x86_64_arm64",
+					"$(PLATFORM_DIR)/Developer/Library/Frameworks",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @loader_path/../Frameworks @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mcode.phoneasmonitor.tests;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Phone as a Second Monitor.app/Contents/MacOS/PhoneAsMonitor";
+			};
+			name = Debug;
+		};
+		E70081E811D82FB35D64B2D3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "../macosappstore/Store.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 11;
+				DEVELOPMENT_TEAM = BP8B4YSRG3;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				EXECUTABLE_NAME = PhoneAsMonitor;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/build/deps/WebRTC.xcframework/macos-x86_64_arm64",
+				);
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "../macosappstore/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mcode.phoneasmonitor;
+				PRODUCT_MODULE_NAME = PhoneAsMonitor;
+				PRODUCT_NAME = "Phone as a Second Monitor";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG STORE_BUILD";
+				SWIFT_OBJC_BRIDGING_HEADER = Sources/VirtualMonitor.h;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		F5F2598E873E923F64518AC7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEVELOPMENT_TEAM = BP8B4YSRG3;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/build/deps/WebRTC.xcframework/macos-x86_64_arm64",
+					"$(PLATFORM_DIR)/Developer/Library/Frameworks",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @loader_path/../Frameworks @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mcode.phoneasmonitor.tests;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Phone as a Second Monitor.app/Contents/MacOS/PhoneAsMonitor";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		8C182B2C6C9F0099B54563A3 /* Build configuration list for PBXNativeTarget "PurchaseTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F5F2598E873E923F64518AC7 /* Release */,
+				E3F1D09451A502E86625308D /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B747210BF8010B12D5F60FC8 /* Build configuration list for PBXNativeTarget "PhoneAsMonitor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A0EA46C24A801ED2D4394C7F /* Release */,
+				E70081E811D82FB35D64B2D3 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		EF493A45ECEC1A72678C3BB4 /* Build configuration list for PBXProject "PhoneAsMonitor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5CCDFE01B18867C34948C1C1 /* Debug */,
+				DAD02EC88CE2ABED44121F0F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 59A33C52FF0B707E6CFC6D66 /* Project object */;
+}

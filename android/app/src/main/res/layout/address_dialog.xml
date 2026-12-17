@@ -1,0 +1,26 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp">
+        <TextView style="@style/Body" android:text="@string/manual_title"
+            android:textColor="@color/text"
+            android:textSize="24sp" android:fontFamily="sans-serif-medium"/>
+        <TextView android:id="@+id/address_instructions" style="@style/Body"
+            android:layout_marginTop="8dp" android:text="@string/manual_instructions"/>
+        <EditText android:id="@+id/address" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:minHeight="54dp" android:layout_marginTop="20dp"
+            android:paddingStart="14dp" android:paddingEnd="14dp" android:paddingTop="10dp" android:paddingBottom="10dp"
+            android:inputType="textUri" android:singleLine="true" android:imeOptions="actionGo|flagNoExtractUi"
+            android:importantForAutofill="no"
+            android:fontFamily="monospace" android:textSize="17sp" android:textColor="@color/text"
+            android:textColorHint="@color/secondary" android:hint="@string/manual_hint"
+            android:background="@drawable/address_field"/>
+        <TextView android:id="@+id/address_error" style="@style/Body" android:layout_marginTop="6dp"
+            android:visibility="gone" android:accessibilityLiveRegion="polite"
+            android:text="@string/invalid_address" android:textColor="#FFB4AB" android:textSize="14sp"/>
+        <Button android:id="@+id/open_display" style="@style/Action" android:layout_marginTop="20dp"
+            android:background="@drawable/primary" android:textColor="@color/page" android:text="@string/open_display"/>
+        <Button android:id="@+id/cancel_address" style="@style/Action" android:layout_marginTop="4dp"
+            android:text="@android:string/cancel"/>
+    </LinearLayout>
+</ScrollView>

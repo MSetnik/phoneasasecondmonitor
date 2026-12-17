@@ -37,7 +37,7 @@ test('only the complete verified installer is retained',async t=>{
 });
 
 test('Later persists, manual checks override it and offline checks can be retried',async t=>{
-  const envelope=await fs.readFile(path.join(__dirname,'../../web/updates/windows.json'),'utf8');
+  const envelope=await fs.readFile(path.join(__dirname,'../../promoweb/public/updates/windows.json'),'utf8');
   const latest=verifiedRelease(JSON.parse(envelope));
   let visible=0,saves=0,blocked=true,offline=false;
   t.mock.method(global,'fetch',async()=>{if(offline)throw Error('offline');return new Response(envelope);});
@@ -70,7 +70,7 @@ test('a connection during download postpones installation and canceled Setup kee
 });
 
 test('a manual check shows the result of an automatic check already in progress',async t=>{
-  const envelope=await fs.readFile(path.join(__dirname,'../../web/updates/windows.json'),'utf8');
+  const envelope=await fs.readFile(path.join(__dirname,'../../promoweb/public/updates/windows.json'),'utf8');
   let respond,requests=0;
   t.mock.method(global,'fetch',()=>{requests++;return new Promise(resolve=>{respond=resolve;});});
   const updates=new Updates({installed:verifiedRelease(JSON.parse(envelope)).version,preferences:{},show(){},change(){}});

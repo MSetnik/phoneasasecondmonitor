@@ -9,7 +9,7 @@ source = root / 'dist' / name
 destination = root / 'out' / 'web-preview' / 'public'
 destination.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(source, destination / name)
-shutil.copyfile(root / 'viewer/display-icon.png', destination / 'icon.png')
+shutil.copyfile(root / 'windows/viewer/display-icon.png', destination / 'icon.png')
 shutil.copyfile(root / 'windows/website/index.html', destination / 'index.html')
 with source.open('rb') as installer:
     print(name, hashlib.file_digest(installer, 'sha256').hexdigest())

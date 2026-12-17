@@ -26,7 +26,7 @@ def main():
     parser.add_argument('artifact',type=Path)
     parser.add_argument('--tools',type=Path,required=True,help='Sparkle bin directory')
     parser.add_argument('--notes',required=True)
-    parser.add_argument('--output',type=Path,default=ROOT/'web/updates')
+    parser.add_argument('--output',type=Path,default=ROOT/'promoweb/public/updates')
     args=parser.parse_args()
     if not 0<len(args.notes.strip())<=1500:
         parser.error('Release notes must contain 1 to 1500 characters.')

@@ -5,4 +5,7 @@ dist/
 .firebase/
 firebase-debug*.log
 firepit-log.txt
-/web/downloads/
+/promoweb/public/downloads/
+/promoweb/public/windows-test
+/macosappstore/**/xcuserdata/
+/macosappstore/archives/

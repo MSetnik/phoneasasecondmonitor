@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /api/
+Disallow: /get/
+Disallow: /downloads/
+Disallow: /updates/
+
+Sitemap: https://phoneasasecondmonitor.app/sitemap.xml

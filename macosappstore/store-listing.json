@@ -1,0 +1,85 @@
+{
+  "name": "Phone as a Second Monitor",
+  "platform": "MAC_OS",
+  "primaryLocale": "en-US",
+  "primaryCategory": "UTILITIES",
+  "bundleId": "com.mcode.phoneasmonitor",
+  "sku": "PASMON-MAC-001",
+  "version": "1.0",
+  "build": "11",
+  "minimumMacOS": "13.0",
+  "teamId": "BP8B4YSRG3",
+  "releaseType": "MANUAL",
+  "downloadPrice": "FREE",
+  "copyright": "2026 Matko Setnik",
+  "supportEmail": "hello@mcode.hr",
+  "publicUrls": {
+    "marketingUrl": "https://phone-as-monitor-mcode.web.app/",
+    "supportUrl": "https://phone-as-monitor-mcode.web.app/support.html",
+    "privacyPolicyUrl": "https://phone-as-monitor-mcode.web.app/privacy.html"
+  },
+  "localizations": {
+    "en-US": {
+      "subtitle": "Extend your desktop over Wi-Fi",
+      "keywords": "tablet,screen,display,wireless,touch,keyboard,portable,dual,workspace",
+      "promotionalText": "Try your phone as a second Mac display for 20 minutes from first launch. Pair over local Wi-Fi, then drag a window across.",
+      "description": "Turn your phone into a second monitor for your Mac over Wi-Fi. Leave notes, chat or reference material on the phone and keep your main screen free for the window you are working in.\n\nConnect both devices to the same trusted Wi-Fi network. Open the app from the Mac menu bar and start pairing. Scan the QR code with your phone’s camera, open the link in your browser and approve the connection on your Mac. Drag a window across the edge of your desktop to move it to the phone.\n\nChoose a sharper picture for reading or faster response for navigation. Enable optional touch control on the Mac to tap, scroll, open the keyboard or right-click from your phone. Screen recording permission is required for display sharing. Touch control additionally requires Accessibility permission.\n\nThe free demo starts the first time you open the Mac app and lasts 20 minutes, including time spent on setup. The countdown continues if you disconnect or quit. When the demo ends, display sharing and touch stop. A one-time in-app purchase unlocks continued use. No automatic charge. Restore a previous purchase with the same Apple Account."
+    }
+  },
+  "inAppPurchase": {
+    "productId": "com.mcode.phoneasmonitor.lifetime",
+    "type": "NON_CONSUMABLE",
+    "referenceName": "Lifetime Display Unlock",
+    "baseTerritory": "HRV",
+    "baseCustomerPrice": "14.99",
+    "currency": "EUR",
+    "familySharing": false,
+    "localizations": {
+      "en_US": {
+        "name": "Lifetime Display Unlock",
+        "description": "Unlock your second display and touch controls for Mac."
+      }
+    },
+    "appleId": "6838761978",
+    "availability": "All countries or regions selected",
+    "observedCroatiaProceedsEUR": "8.87"
+  },
+  "review": {
+    "signInRequired": false,
+    "notes": "Incoming Connections (Server) — com.apple.security.network.server\nThe Mac hosts the phone's browser viewer. Selecting Start pairing opens a TCP listener (Network.framework NWListener) on the Mac's local Wi-Fi/Ethernet IPv4 address. The Mac displays that address and port in a QR code and as text. The phone initiates the HTTP connection to the Mac, loads the viewer, and sends a pairing request. The Mac user approves the request before screen sharing starts. The listener also handles local WebRTC signaling and serves display frames for the image fallback. Stop pairing or quitting the app closes the listener. The feature requires devices on a trusted LAN that permits direct connections between devices.\n\nOpen Phone as a Second Monitor on the Mac. In Prepare your Mac, select Continue to review the macOS screen recording request if access is not already available. Screen sharing requires access to the extra display. The app does not capture audio. If macOS requests a relaunch, reopen the app. Choose Start pairing. Local network access is required for pairing.\n\nOn a phone connected to the same network, scan the QR code with the camera or enter the displayed HTTP address and pairing code in the browser. Tap Connect device on the phone, then Allow connection on the Mac. Drag a window onto the extra display to see it on the phone. Accessibility permission is optional for touch control.\n\nThe full-feature demo starts at first launch and lasts 20 minutes, including setup time. A countdown appears on the Mac and the paired phone. At expiry the Mac ends sharing and opens the purchase screen. The menu bar's Purchase or restore option lets reviewers test the non-consumable Lifetime Display Unlock during the demo. No app account is required. The host uses the undocumented CoreGraphics CGVirtualDisplay API to create the extended desktop.",
+    "contactStatus": "App Review contact details saved in App Store Connect.",
+    "sandboxInformation": {
+      "com.apple.security.network.server": "Start pairing opens a Network.framework NWListener on the Mac's LAN IP address and a TCP port shown in a QR code. The phone initiates the HTTP connection to load its browser viewer and send its pairing request. After approval on the Mac, this listener handles WebRTC signaling and can serve display frames. Choose Stop pairing or quit to close it."
+    },
+    "submission": {
+      "id": "d01f3159-d999-43a4-9fab-724db19a80d5",
+      "submittedAt": "2026-12-17T09:30:00+01:00",
+      "appVersion": "1.0",
+      "build": "11",
+      "appStatus": "WAITING_FOR_REVIEW",
+      "inAppPurchaseStatus": "WAITING_FOR_REVIEW"
+    }
+  },
+  "privacyDraft": {
+    "tracking": false,
+    "developerCollectsInAppData": false,
+    "reviewBasis": "No account, developer-operated relay, analytics, ads or payment backend in the app. Screen, input and local IP are exchanged between paired devices. StoreKit validates an Apple purchase on device. The website policy separately describes support email and the direct-download edition."
+  },
+  "ageRatingDraft": {
+    "content": "Utility with no developer-provided mature content, ads, gambling, UGC service, chat service or unrestricted web browsing. The user can display their own Mac windows. Enter the questionnaire against the release build and use Apple’s calculated rating.",
+    "calculatedRating": "4+"
+  },
+  "appleId": "6838760851",
+  "appAvailability": {
+    "availableOnAppRelease": 174,
+    "excludedTerritories": [
+      "FRA"
+    ]
+  },
+  "exportCompliance": {
+    "build": "11",
+    "bundledStandardEncryption": "WebRTC DTLS/SRTP with bundled BoringSSL",
+    "distributionInFrance": false,
+    "completedInAppStoreConnect": true
+  }
+}

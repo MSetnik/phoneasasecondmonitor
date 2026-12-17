@@ -93,15 +93,19 @@ internal static class Adapter {
         return String.Equals(path,DriverDir,StringComparison.OrdinalIgnoreCase) ||
             String.Equals(path,ServiceSettings,StringComparison.OrdinalIgnoreCase);
     }
-    static bool ConfigureSettings(bool stock) {
+    static bool ConfigureSettings(string profile,out bool changed) {
+        changed=false;
         using(var key=Registry.LocalMachine.CreateSubKey(SettingsKey)){
             string current=key.GetValue("VDDPATH") as string;
             if(String.IsNullOrEmpty(current)){
                 if(Directory.Exists(@"C:\VirtualDisplayDriver"))return false;
             }else if(!AppSettings(current))return false;
             Directory.CreateDirectory(ServiceSettings);
-            File.Copy(Path.Combine(DriverDir,stock?"vdd_defaults.xml":"vdd_settings.xml"),
-                Path.Combine(ServiceSettings,"vdd_settings.xml"),true);
+            string source=Path.Combine(DriverDir,profile);
+            string target=Path.Combine(ServiceSettings,"vdd_settings.xml");
+            changed=!File.Exists(target) || File.ReadAllText(target)!=File.ReadAllText(source) ||
+                !String.Equals(current,ServiceSettings,StringComparison.OrdinalIgnoreCase);
+            if(changed)File.Copy(source,target,true);
             key.SetValue("VDDPATH",ServiceSettings);
             return true;
         }
@@ -133,7 +137,8 @@ internal static class Adapter {
                 RemoveSettings();
                 return false;
             }
-            bool managed=ConfigureSettings(false);
+            bool settingsChanged;
+            bool managed=ConfigureSettings("vdd_settings.xml",out settingsChanged);
             if(!exists && !SetupDiCreateDeviceInfo(list,Instance,ref display,"Phone as a Second Monitor",IntPtr.Zero,0,ref device))
                 throw new System.ComponentModel.Win32Exception();
             // The package provides a root-enumerated HWID and a software-device HWID.
@@ -142,11 +147,16 @@ internal static class Adapter {
             if(!SetupDiSetDeviceRegistryProperty(list,ref device,1,ids,ids.Length) ||
                 (!exists && !SetupDiCallClassInstaller(0x19,list,ref device)))throw new System.ComponentModel.Win32Exception();
             bool reboot=BindPackage(list,ref device);
+            if(exists && settingsChanged && !reboot)reboot=RestartDriver(false);
             if(!reboot && !WaitForMonitor()){
                 reboot=RestartDriver(false);
                 if(!reboot && !WaitForMonitor() && managed){
-                    ConfigureSettings(true);
+                    ConfigureSettings("vdd_phone_compact.xml",out settingsChanged);
                     reboot=RestartDriver(false);
+                    if(!reboot && !WaitForMonitor()){
+                        ConfigureSettings("vdd_defaults.xml",out settingsChanged);
+                        reboot=RestartDriver(false);
+                    }
                 }
             }
             return reboot;
@@ -406,34 +416,101 @@ internal static class Adapter {
         if(s==null || s.DeviceName==name) return null;
         return new Area{name=name,x=Field(mode,76),y=Field(mode,80),width=Field(mode,172),height=Field(mode,176),fps=Field(mode,184)<30?60:Math.Min(120,Field(mode,184))};
     }
-    internal static Area Attach(int width,int height,int fps) {
+    [StructLayout(LayoutKind.Sequential)]
+    struct ScaleInfo { public int type,size,low,high,id,min,current,max; }
+    [DllImport("user32",EntryPoint="DisplayConfigGetDeviceInfo")] static extern int GetScale(ref ScaleInfo info);
+    [DllImport("user32",EntryPoint="DisplayConfigSetDeviceInfo")] static extern int SetScale(ref ScaleInfo info);
+    // Windows reports scale steps relative to the recommended scale for this source.
+    static bool ScaleVirtualSource(Area area,int points,bool preservePixels) {
+        byte[] paths,modes;int count,modeCount;
+        if(ReadPaths(2,out paths,out count,out modes,out modeCount)!=0)return false;
+        int[] percents={100,125,150,175,200,225,250,300,350,400,450,500};
+        for(int i=0;i<count;i++){
+            int row=i*72;
+            if(ReadName(paths,row,1)!=area.name || !OwnsTarget(paths,row))continue;
+            for(int j=0;j<count;j++)if(j!=i && SameEndpoint(paths,row,j*72))return false;
+            var scale=new ScaleInfo{type=-3,size=32,low=Field(paths,row),high=Field(paths,row+4),id=Field(paths,row+8)};
+            if(GetScale(ref scale)!=0 || scale.min>0 || scale.min<1-percents.Length || scale.max<scale.min)return false;
+            double desired=100.0*Math.Max(area.width,area.height)/points;
+            int best=scale.min;
+            for(int step=scale.min+1;step<=scale.max && step-scale.min<percents.Length;step++)
+                if(Math.Abs(percents[step-scale.min]-desired)<Math.Abs(percents[best-scale.min]-desired))best=step;
+            // Some narrow modes allow only 100%. Prefer a readable desktop
+            // over silently accepting a substantially smaller interface.
+            if(!preservePixels && desired>percents[best-scale.min]*1.125)return false;
+            if(scale.current==best)return true;
+            scale.type=-4;scale.size=24;scale.min=best;
+            return SetScale(ref scale)==0;
+        }
+        return false;
+    }
+    // Ask CCD to choose a target timing for the requested desktop pixels.
+    // Keep all other source modes, positions and paths exactly as queried.
+    static bool SetVirtualSize(string name,int width,int height,int fps) {
+        byte[] paths,modes;int count,modeCount;
+        if(ReadPaths(2,out paths,out count,out modes,out modeCount)!=0)return false;
+        for(int i=0;i<count;i++){
+            int row=i*72;
+            if(ReadName(paths,row,1)!=name || !OwnsTarget(paths,row))continue;
+            for(int j=0;j<count;j++)if(j!=i && SameEndpoint(paths,row,j*72))return false;
+            int index=Field(paths,row+12);
+            if(index<0 || index>=modeCount || Field(modes,index*64)!=1)return false;
+            Set(modes,index*64+16,width);Set(modes,index*64+20,height);
+            Set(paths,row+32,-1);Set(paths,row+48,fps);Set(paths,row+52,1);
+            const uint supplied=0x20,validate=0x40,apply=0x80;
+            return SetDisplayConfig(count,paths,modeCount,modes,supplied|validate)==0 &&
+                   SetDisplayConfig(count,paths,modeCount,modes,supplied|apply)==0;
+        }
+        return false;
+    }
+    static bool FitsVideoMode(int width,int height,int shortLimit) {
+        return Math.Min(width,height)<=shortLimit && Math.Max(width,height)<=shortLimit*16/9;
+    }
+    internal static Area Attach(int width,int height,int fps,int desktopPoints=0,bool preservePixels=false,int shortLimit=1080) {
         string name=Source(true) ?? EnableOwnPath();
         if(name==null || System.Windows.Forms.Screen.PrimaryScreen.DeviceName==name)
             throw new Exception("The virtual monitor is unavailable. Choose Extend in Windows Display settings, or repair the installation.");
         var current=Current();
-        byte[] best=null; double score=double.MaxValue;
+        var candidates=new List<KeyValuePair<double,byte[]>>();
         for(int i=0;;i++) {
-            byte[] m=Mode(name,i); if(m==null) break;
+            byte[] m=Mode(name,i);if(m==null)break;
             int w=Field(m,172),h=Field(m,176),rate=Field(m,184);
-            if(w<320 || h<320 || rate<30 || Field(m,168)!=32) continue;
-            double cost=12*Math.Abs(Math.Log((double)w*height/(h*width)))+Math.Abs(Math.Log((double)w/width))+0.004*Math.Abs(rate-fps);
-            if(cost<score){best=m;score=cost;}
+            if(w<320 || h<320 || !FitsVideoMode(w,h,shortLimit) || rate<30 || Field(m,168)!=32)continue;
+            double aspect=Math.Abs(Math.Log((double)w*height/(h*width)));
+            double pixels=Math.Abs(Math.Log((double)w*h/(width*height)));
+            double cost=4*aspect+pixels+0.003*Math.Abs(rate-fps);
+            candidates.Add(new KeyValuePair<double,byte[]>(cost,m));
         }
-        if(best==null){
-            if(current!=null && current.width>=320 && current.height>=320)return current;
-            throw new Exception("Windows did not expose a usable video mode for "+name+". Check the display adapter in Device Manager.");
+        candidates.Sort((a,b)=>a.Key.CompareTo(b.Key));
+        int x=current!=null?current.x:0,y=current!=null?current.y:0;
+        if(current==null)foreach(var screen in System.Windows.Forms.Screen.AllScreens)x=Math.Max(x,screen.Bounds.Right);
+        Area area=null;
+        // CCD can expose a valid native desktop size even when legacy mode
+        // enumeration lists only the driver's default.
+        if(preservePixels && SetVirtualSize(name,width,height,fps)){
+            var active=Current();
+            if(active!=null && active.name==name && active.width==width && active.height==height)area=active;
         }
-        int x=0,y=0;
-        if(current!=null){x=current.x;y=current.y;} else {
-            foreach(var s in System.Windows.Forms.Screen.AllScreens) x=Math.Max(x,s.Bounds.Right);
+        foreach(var candidate in candidates){
+            if(area!=null)break;
+            var mode=candidate.Value;
+            int w=Field(mode,172),h=Field(mode,176),rate=Field(mode,184);
+            Set(mode,72,0x180020|0x400000);Set(mode,76,x);Set(mode,80,y);
+            bool applied=ChangeDisplaySettingsEx(name,mode,IntPtr.Zero,0,IntPtr.Zero)==0;
+            var active=applied?Current():null;
+            if(active==null || active.width!=w || active.height!=h){
+                if(!SetVirtualSize(name,w,h,rate))continue;
+                active=Current();
+            }
+            if(active!=null && active.name==name && active.width==w && active.height==h)area=active;
         }
-        Set(best,72,0x180020|0x400000); Set(best,76,x);Set(best,80,y);
-        if(ChangeDisplaySettingsEx(name,best,IntPtr.Zero,0,IntPtr.Zero)!=0){
-            if(current!=null)return current;
-            throw new Exception("Windows could not set a resolution for the virtual monitor.");
+        if(area==null)area=Current();
+        if(area==null || area.name!=name || !FitsVideoMode(area.width,area.height,shortLimit))
+            throw new Exception("Windows could not activate a virtual monitor within the requested resolution. Choose Repair display driver and reconnect.");
+        if(desktopPoints>0 && !ScaleVirtualSource(area,desktopPoints,preservePixels) && !preservePixels && Math.Max(width,height)>desktopPoints){
+            double factor=(double)desktopPoints/Math.Max(width,height);
+            return Attach(Math.Max(320,(int)Math.Round(width*factor)),Math.Max(320,(int)Math.Round(height*factor)),fps,desktopPoints);
         }
-        var area=Current();
-        if(area==null) throw new Exception("Windows has not activated the separate display.");
         return area;
     }
     internal static void Detach(){

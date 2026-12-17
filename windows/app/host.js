@@ -16,6 +16,7 @@ function renderUpdate(u,busy){
 }
 function render(s){
  renderUpdate(s.update,s.updateBusy);
+ el('version').textContent='Windows app '+s.version;
  if((s.requestID||'')!==el('approval').dataset.requestId){
    el('approval').dataset.requestId=s.requestID||'';
    el('controls').checked=s.preferredTouch===true;
@@ -53,5 +54,20 @@ el('approve').onclick=()=>run('approve',touchChoice('controls'));
 el('touch').onchange=()=>run('touch',touchChoice('touch'));
 el('scrollSpeed').onchange=()=>run('scrollSpeed',Number(el('scrollSpeed').value));
 el('network').onchange=()=>run('network',el('network').value);
-el('restore').onsubmit=e=>{e.preventDefault();const key=el('key').value;el('key').value='';run('restore',key);};
+el('key').onpaste=e=>{
+  const code=e.clipboardData?.getData('text').trim();
+  if(code){e.preventDefault();el('key').value=code;}
+};
+el('paste').onclick=async()=>{
+  try{const code=await host.action('pasteRecovery');if(typeof code==='string')el('key').value=code;el('key').focus();}
+  catch{el('notice').textContent='Select the recovery code field and press Ctrl+V.';}
+};
+el('restore').onsubmit=async e=>{
+  e.preventDefault();const key=el('key');
+  try{
+    const s=await host.action('restore',key.value.trim());
+    if(s.left===null && s.notice==='Lifetime access is active. Save your recovery code.')key.value='';
+    render(s);
+  } catch{el('notice').textContent='Could not restore the purchase. Try again.';}
+};
 host.onState(render);run('state');

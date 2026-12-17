@@ -2,6 +2,19 @@ $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot/driver-consent.ps1"
 . "$PSScriptRoot/driver-baseline.ps1"
 $setup=(Get-ChildItem dist/*Setup.exe).FullName
+# A running executable must be detected before Setup extracts any update files.
+$probe=Join-Path ([IO.Path]::GetTempPath()) ([Guid]::NewGuid().ToString())
+[IO.Directory]::CreateDirectory($probe) | Out-Null
+$locked=Join-Path $probe 'PhoneAsMonitor.exe'
+$handle=[IO.File]::Open($locked,'CreateNew','ReadWrite','None')
+try {
+  $attempt=Start-Process $setup -ArgumentList "/S /D=$probe" -Wait -PassThru
+  if($attempt.ExitCode -ne 32){throw "Expected sharing violation on upgrade, got $($attempt.ExitCode)."}
+  if(@(Get-ChildItem $probe).Count -ne 1 -or $handle.Length -ne 0){throw 'Locked upgrade partially extracted files.'}
+} finally {
+  $handle.Dispose()
+  Remove-Item -LiteralPath $probe -Force -Recurse
+}
 $result=Start-Process $setup -ArgumentList '/S' -PassThru
 $limit=(Get-Date).AddSeconds(100)
 while(!$result.WaitForExit(1200) -and (Get-Date) -lt $limit){

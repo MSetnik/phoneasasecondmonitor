@@ -1,0 +1,11 @@
+build/
+.signing-identity
+.DS_Store
+
+Billing/node_modules/
+Billing/.env*
+.firebase/
+firebase-debug*.log
+
+xcuserdata/
+*.xcuserstate

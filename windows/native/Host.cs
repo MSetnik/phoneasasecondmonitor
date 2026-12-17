@@ -111,6 +111,7 @@ internal static class Host {
     [STAThread] static int Main(string[] args){
         SetProcessDpiAwarenessContext(new IntPtr(-4));
         try{
+            if(args.Length==4 && args[0]=="cursor-free")return CursorFreeCapture.Run(args[1],Int32.Parse(args[2]),Int32.Parse(args[3]));
             if(args.Length==1 && (args[0]=="install"||args[0]=="uninstall")){return Adapter.Install(args[0]=="uninstall")?3010:0;}
             var utf8=new System.Text.UTF8Encoding(false);
             var input=new System.IO.StreamReader(Console.OpenStandardInput(),utf8,true);
@@ -125,7 +126,14 @@ internal static class Host {
                         case "diagnostics":result=Adapter.Diagnostics();break;
                         case "scrollSpeed":wheel.SetPixelsPerNotch((int)N(d,"pixelsPerNotch",24,96));result=true;break;
                         case "health":Adapter.CheckDevice();result=true;break;
-                        case "attach":Adapter.CheckDevice();Release();area=Adapter.Attach((int)N(d,"width",320,4096),(int)N(d,"height",320,4096),(int)N(d,"fps",30,120));result=area;break;
+                        case "attach":
+                            Adapter.CheckDevice();Release();
+                            string quality=S(d,"quality");
+                            int shortLimit=quality=="sharp1440" ? 1440 : quality=="fast" ? 900 : 1080;
+                            bool preservePixels=quality=="sharp" || quality=="sharp1440" || quality=="fast";
+                            area=Adapter.Attach((int)N(d,"width",320,4096),(int)N(d,"height",320,4096),(int)N(d,"fps",30,120),
+                                d.ContainsKey("desktopPoints")?(int)N(d,"desktopPoints",800,1280):0,preservePixels,shortLimit);
+                            result=area;break;
                         case "check":if(dragging && (DateTime.UtcNow-lastDrag).TotalSeconds>2.5)Release();var activeArea=Adapter.Current();if(area!=null)area=activeArea;result=activeArea;break;
                         case "detach":Release();if(area!=null)Adapter.Detach();area=null;result=true;break;
                         case "release":Release();result=true;break;
